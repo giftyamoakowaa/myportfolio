@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gifty Amoakowaa | Writer Portfolio</title>
+  <style>
+    :root {
+      --bg: #070a16;
+      --surface: rgba(255, 255, 255, 0.08);
+      --surface-strong: rgba(255, 255, 255, 0.12);
+      --text: #f0f4ff;
+      --muted: #a0a8c4;
+      --accent: #7c5cff;
+      --accent-soft: rgba(124, 92, 255, 0.16);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #2e2d67 0%, #0a0d1c 40%),
+                  linear-gradient(180deg, #07101f 0%, #090b13 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 80% 10%, rgba(124, 92, 255, 0.16), transparent 24%),
+                  radial-gradient(circle at 20% 90%, rgba(38, 183, 255, 0.12), transparent 20%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+
+    header {
+      display: grid;
+      gap: 18px;
+      padding: 44px 32px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #edf1ff;
+      width: fit-content;
+      font-size: 0.95rem;
+    }
+
+    .name {
+      font-size: clamp(2.5rem, 3.6vw, 4.4rem);
+      line-height: 0.95;
+      margin: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 720px;
+      line-height: 1.8;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.98rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .section {
+      padding: 28px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    .section h2 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      letter-spacing: -0.03em;
+      color: #eff2ff;
+    }
+
+    .section p,
+    .section li {
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+      font-size: 1rem;
+    }
+
+    .project-card,
+    .sample-card {
+      position: relative;
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.28s ease, background 0.28s ease, border-color 0.28s ease;
+    }
+
+    .project-card:hover,
+    .sample-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(124, 92, 255, 0.3);
+      background: rgba(124, 92, 255, 0.06);
+    }
+
+    .project-card h3,
+    .sample-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: #ffffff;
+    }
+
+    .project-card p,
+    .sample-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #dfe5ff;
+      font-size: 0.95rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .button,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .button {
+      background: linear-gradient(135deg, #7c5cff, #4820ff);
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(124, 92, 255, 0.28);
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e4e8ff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .button:hover,
+    .button-secondary:hover {
+      transform: translateY(-3px);
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-item span {
+      color: #dfe5ff;
+      font-weight: 600;
+      min-width: 80px;
+    }
+
+    .contact-item a {
+      color: #9db1ff;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 900px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .page {
+        padding: 24px 16px 36px;
+      }
+
+      .section,
+      header {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="badge">Featured Writer</div>
+      <h1 class="name">Gifty Amoakowaa</h1>
+      <p class="subtitle">I create thoughtful stories, polished editorial content, and digital writing experiences that connect with readers across culture and purpose.</p>
+      <div class="hero-meta">
+        <span>Writer • Editor • Storyteller</span>
+        <span>Accra, Ghana</span>
+      </div>
+      <div class="cta-row">
+        <a href="#contact" class="button">Contact Me</a>
+        <a href="GiftyResume" download class="button-secondary">Download Resume</a>
+        <a href="#projects" class="button-secondary">See Projects</a>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>About Me</h2>
+      <div class="about-list">
+        <p>I'm a writer and passionate about storytelling, editing, and digital publishing. My work blends creativity with clarity to help ideas feel memorable and easy to read.</p>
+        <p>Currently, I'm building the Nyameama Story App — a mobile platform for publishing original stories and connecting readers and writers globally.</p>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="grid grid-2">
+        <article class="project-card">
+          <h3>Nyameama Story App</h3>
+          <p>A mobile app in development for publishing original stories and growing a community of readers worldwide.</p>
+        </article>
+        <article class="project-card">
+          <h3>Short Story Series</h3>
+          <p>A curated collection exploring hope, identity, and resilience through vivid characters and meaningful themes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Writing Samples</h2>
+      <div class="grid grid-2">
+        <article class="sample-card">
+          <h3>The Becoming</h3>
+          <p>A lyrical narrative about healing, growth, and the courage to become yourself.</p>
+        </article>
+        <article class="sample-card">
+          <h3>Community Voices</h3>
+          <p>Editorial stories and interviews that highlight voices across digital publishing and cultural change.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Skills</h2>
+      <div class="tags">
+        <span class="tag">Creative Writing</span>
+        <span class="tag">Editing</span>
+        <span class="tag">Storytelling</span>
+        <span class="tag">Content Strategy</span>
+        <span class="tag">Digital Publishing</span>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span>Email</span>
+          <a href="mailto:maameamoakowaa1@gmail.com">maameamoakowaa1@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span>LinkedIn</span>
+          <a href="https://www.linkedin.com/in/giftyamoakowaa" target="_blank" rel="noreferrer">linkedin.com/in/giftyamoakowaa</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Gifty Amoakowaa — Crafted for readers and creative collaborators.</p>
+    </footer>
+  </div>
+</body>
+</html>
